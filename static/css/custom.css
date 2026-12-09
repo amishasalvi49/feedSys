@@ -1,16 +1,32 @@
 :root {
     --sidebar-width: 250px;
+
+    /* Light theme: pink-red */
+    --primary: #e11d48;
+    --primary-2: #f43f5e;
+    --accent: #ec4899;
+    --primary-rgb: 225, 29, 72;
+    --body-bg: linear-gradient(135deg, #fff1f2 0%, #fdf2f8 100%);
+    --sidebar-bg: linear-gradient(180deg, #9f1239 0%, #be185d 100%);
+    --sidebar-text: #fecdd3;
+    --brand-icon: #fda4af;
+}
+
+[data-bs-theme="dark"] {
+    /* Dark theme: pehle jaisa */
     --primary: #4f46e5;
+    --primary-2: #6366f1;
     --accent: #06b6d4;
+    --primary-rgb: 79, 70, 229;
+    --body-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --sidebar-bg: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+    --sidebar-text: #c7d2fe;
+    --brand-icon: #06b6d4;
 }
 
 body {
-    background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+    background: var(--body-bg);
     min-height: 100vh;
-}
-
-[data-bs-theme="dark"] body {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
 }
 
 /* Sidebar */
@@ -19,7 +35,7 @@ body {
     min-height: 100vh;
     height: 100vh;
     overflow-y: auto;
-    background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+    background: var(--sidebar-bg);
     color: #fff;
     position: fixed;
     top: 0;
@@ -38,11 +54,11 @@ body {
 
 .sidebar .brand i {
     font-size: 1.5rem;
-    color: var(--accent);
+    color: var(--brand-icon);
 }
 
 .sidebar a {
-    color: #c7d2fe;
+    color: var(--sidebar-text);
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -54,7 +70,7 @@ body {
 }
 
 .sidebar a:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.15);
     color: #fff;
     transform: translateX(4px);
 }
@@ -62,11 +78,11 @@ body {
 .sidebar a.active {
     background: linear-gradient(90deg, var(--primary), var(--accent));
     color: #fff;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+    box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.45);
 }
 
 .sidebar hr {
-    border-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.25);
 }
 
 .notif-badge {
@@ -115,7 +131,7 @@ body {
 
 /* Tables */
 .table thead th {
-    background: linear-gradient(90deg, var(--primary), #6366f1);
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
     color: #fff;
     border: none;
 }
@@ -130,7 +146,7 @@ body {
 }
 
 .btn-primary {
-    background: linear-gradient(90deg, var(--primary), #6366f1);
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
     border: none;
 }
 
@@ -147,7 +163,7 @@ body {
 .form-control:focus,
 .form-select:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.2);
+    box-shadow: 0 0 0 0.2rem rgba(var(--primary-rgb), 0.2);
 }
 
 .badge {
