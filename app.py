@@ -5,7 +5,8 @@ from datetime import date
 
 
 app = Flask(__name__)
-app.secret_key = "feedback_system_secret_key_2026"
+import os
+app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key")
 
 
 def db():
