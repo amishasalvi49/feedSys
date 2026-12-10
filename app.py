@@ -221,6 +221,60 @@ def logout():
     return redirect(url_for("login"))
 
 
+@app.route("/change-password", methods=["GET", "POST"])
+def change_password():
+    check = login_required()
+    if check:
+        return check
+
+    if request.method == "POST":
+        current_password = request.form.get("current_password", "")
+        new_password = request.form.get("new_password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        if not (current_password and new_password and confirm_password):
+            flash("Please fill all fields.", "danger")
+            return redirect(url_for("change_password"))
+
+        if len(new_password) < 6:
+            flash("New password must be at least 6 characters.", "danger")
+            return redirect(url_for("change_password"))
+
+        if new_password != confirm_password:
+            flash("New password and confirm password do not match.", "danger")
+            return redirect(url_for("change_password"))
+
+        if new_password == current_password:
+            flash("New password must be different from the current password.", "warning")
+            return redirect(url_for("change_password"))
+
+        with db_cursor() as (connection, cursor):
+            cursor.execute(
+                "SELECT password_hash FROM users WHERE user_id=%s",
+                (session["user_id"],)
+            )
+            user = cursor.fetchone()
+
+            if not user or not check_password_hash(user["password_hash"], current_password):
+                flash("Current password is incorrect.", "danger")
+                return redirect(url_for("change_password"))
+
+            cursor.execute(
+                "UPDATE users SET password_hash=%s WHERE user_id=%s",
+                (generate_password_hash(new_password), session["user_id"])
+            )
+            notify_users(
+                cursor, [session["user_id"]], "Password Changed",
+                "Your password was changed successfully."
+            )
+            connection.commit()
+
+        flash("Password changed successfully.", "success")
+        return redirect(url_for(session["role"] + "_dashboard"))
+
+    return render_template("change_password.html")
+
+
 # ---------------------------------------------------------------
 # Dashboards
 # ---------------------------------------------------------------
